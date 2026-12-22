@@ -1,0 +1,141 @@
+<?xml version='1.0' encoding='utf-8'?>
+<workbook version="18.1" original-version="18.1" source-platform="win" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <preferences>
+    <preference name="ui.shelf.height" value="26" />
+  </preferences>
+  <datasources>
+    <datasource caption="Contract churn" inline="true" name="federated.analytics0" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Contract churn" name="textscan.analytics0">
+            <connection class="textscan" directory="results/demo" filename="contract_segments.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.analytics0" name="contract_segments.csv" table="[contract_segments#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            <column datatype="string" name="contract" ordinal="0" />
+            <column datatype="integer" name="customers" ordinal="1" />
+            <column datatype="integer" name="churned" ordinal="2" />
+            <column datatype="real" name="churn_rate" ordinal="3" />
+            <column datatype="real" name="avg_monthly_charges" ordinal="4" />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype="string" name="[contract]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[customers]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[churned]" role="measure" type="quantitative" />
+      <column datatype="real" name="[churn_rate]" role="measure" type="quantitative" />
+      <column datatype="real" name="[avg_monthly_charges]" role="measure" type="quantitative" />
+    </datasource>
+    <datasource caption="Tenure churn" inline="true" name="federated.analytics1" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Tenure churn" name="textscan.analytics1">
+            <connection class="textscan" directory="results/demo" filename="tenure_segments.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.analytics1" name="tenure_segments.csv" table="[tenure_segments#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            <column datatype="string" name="tenure_band" ordinal="0" />
+            <column datatype="integer" name="customers" ordinal="1" />
+            <column datatype="integer" name="churned" ordinal="2" />
+            <column datatype="real" name="churn_rate" ordinal="3" />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype="string" name="[tenure_band]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[customers]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[churned]" role="measure" type="quantitative" />
+      <column datatype="real" name="[churn_rate]" role="measure" type="quantitative" />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Contract churn">
+      <table>
+        <view>
+          <datasources>
+            <datasource name="federated.analytics0" />
+          </datasources>
+          <datasource-dependencies datasource="federated.analytics0">
+            <column datatype="string" name="[contract]" role="dimension" type="nominal" />
+            <column-instance column="[contract]" derivation="None" name="[none:contract:nk]" pivot="key" type="nominal" />
+            <column datatype="real" name="[churn_rate]" role="measure" type="quantitative" />
+            <column-instance column="[churn_rate]" derivation="Sum" name="[sum:churn_rate:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+          </pane>
+        </panes>
+        <rows>[federated.analytics0].[sum:churn_rate:qk]</rows>
+        <cols>[federated.analytics0].[none:contract:nk]</cols>
+      </table>
+      <simple-id uuid="{A5968C59-4986-4E2E-831D-0DC02C08BA95}" />
+    </worksheet>
+    <worksheet name="Tenure churn">
+      <table>
+        <view>
+          <datasources>
+            <datasource name="federated.analytics1" />
+          </datasources>
+          <datasource-dependencies datasource="federated.analytics1">
+            <column datatype="string" name="[tenure_band]" role="dimension" type="nominal" />
+            <column-instance column="[tenure_band]" derivation="None" name="[none:tenure_band:nk]" pivot="key" type="nominal" />
+            <column datatype="real" name="[churn_rate]" role="measure" type="quantitative" />
+            <column-instance column="[churn_rate]" derivation="Sum" name="[sum:churn_rate:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+          </pane>
+        </panes>
+        <rows>[federated.analytics1].[sum:churn_rate:qk]</rows>
+        <cols>[federated.analytics1].[none:tenure_band:nk]</cols>
+      </table>
+      <simple-id uuid="{988DCE0D-39CC-449B-9085-05884799673A}" />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Portfolio overview">
+      <size maxheight="800" maxwidth="1200" minheight="800" minwidth="1200" />
+      <zones>
+        <zone id="1" type="layout-basic" x="0" y="0" w="100000" h="100000">
+          <zone id="2" name="Contract churn" x="1000" y="1000" w="98000" h="48000" />
+          <zone id="3" name="Tenure churn" x="1000" y="50000" w="98000" h="48000" />
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+  <windows>
+    <window class="worksheet" name="Contract churn">
+      <simple-id uuid="{0FBC8331-D343-4AF2-A333-1D0C51137284}" />
+    </window>
+    <window class="worksheet" name="Tenure churn">
+      <simple-id uuid="{91D9A20A-E268-4A09-801B-4B9487100957}" />
+    </window>
+    <window class="dashboard" name="Portfolio overview" maximized="true">
+      <viewpoints>
+        <viewpoint name="Contract churn">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Tenure churn">
+          <zoom type="entire-view" />
+        </viewpoint>
+      </viewpoints>
+      <simple-id uuid="{3F8FD0A5-D9E0-4E09-AB9E-96CB5FAE3991}" />
+    </window>
+  </windows>
+  <thumbnails />
+</workbook>

@@ -1,0 +1,5 @@
+tenure_band,customers,churned,churn_rate
+01: 0-12 months,505,160,0.3168
+02: 13-24 months,508,129,0.2539
+03: 25-48 months,1014,149,0.1469
+04: 49+ months,973,71,0.073

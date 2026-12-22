@@ -1,0 +1,2 @@
+holdout,true_positive,false_positive,true_negative,false_negative,precision,recall,accuracy
+600,5,3,496,96,0.625,0.0495,0.835
